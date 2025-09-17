@@ -5,3 +5,11 @@ class StringCalculator:
     def add(self, numbers: str) -> int:
         if not numbers:
             return 0
+        
+        numbers_list = numbers.split(sep=",")
+
+        ans = 0
+        for num in numbers_list:
+            ans += int(num)
+
+        return ans
