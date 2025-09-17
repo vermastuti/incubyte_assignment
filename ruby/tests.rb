@@ -44,4 +44,18 @@ class TestStringCalculator < Minitest::Test
             @calculator.add("//|\n1|2\n3,4,5")
         end
     end
+
+    def test_negative_numbers
+        error = assert_raises(ArgumentError) do
+            @calculator.add("1,-1,2")
+        end
+        assert_match(/negative numbers not allowed -1/, error.message)
+    end
+
+    def test_multiple_negative_numbers
+        error = assert_raises(ArgumentError) do
+            @calculator.add("1,9,-1,4,5,-2,-9")
+        end
+        assert_match(/negative numbers not allowed -1,-2,-9/, error.message)
+    end
 end

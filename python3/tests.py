@@ -37,4 +37,12 @@ class TestCases:
     def test_different_delimiters_fail(self):
         with pytest.raises(ValueError):
             self.calculator.add("//|\n1|2\n3,4")
+
+    def test_negative_numbers(self):
+        with pytest.raises(ValueError, match="negative numbers not allowed -1"):
+            self.calculator.add("1,-1,2")
+
+    def test_multiple_negative_numbers(self):
+        with pytest.raises(ValueError, match="negative numbers not allowed -1,-2,-9"):
+            self.calculator.add("1,9,-1,4,5,-2,-9")
     
