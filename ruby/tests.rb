@@ -24,4 +24,11 @@ class TestStringCalculator < Minitest::Test
         assert_equal 15, @calculator.add("1,2,3,4,5")
         assert_equal 481, @calculator.add("90, 91, 99, 100, 101")
     end
+
+    def test_newline_delimiter
+        assert_equal 6, @calculator.add("1\n2\n3")
+        assert_equal 6, @calculator.add("1\n2,3")
+        assert_equal 6, @calculator.add("1,2\n3")
+    end
+
 end

@@ -22,3 +22,8 @@ class TestCases:
         assert self.calculator.add("1,2,3,4,5") == 15
         assert self.calculator.add("90, 91, 99, 100, 101") == 481
     
+    def test_newline_delimiter(self):
+        assert self.calculator.add("1\n2\n3") == 6
+        assert self.calculator.add("1\n2,3") == 6
+        assert self.calculator.add("1,2\n3") == 6
+    
