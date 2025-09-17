@@ -27,3 +27,14 @@ class TestCases:
         assert self.calculator.add("1\n2,3") == 6
         assert self.calculator.add("1,2\n3") == 6
     
+    def test_different_delimiters_pass(self):
+        assert self.calculator.add("//;\n1;2") == 3
+        assert self.calculator.add("//$\n1$2") == 3
+        assert self.calculator.add("//*\n1*2*3") == 6
+        assert self.calculator.add("//,\n1,2,3") == 6
+        assert self.calculator.add("// \n1 2 3 4") == 10
+
+    def test_different_delimiters_fail(self):
+        with pytest.raises(ValueError):
+            self.calculator.add("//|\n1|2\n3,4")
+    

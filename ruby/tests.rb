@@ -31,4 +31,17 @@ class TestStringCalculator < Minitest::Test
         assert_equal 6, @calculator.add("1,2\n3")
     end
 
+    def test_different_delimiters_pass
+        assert_equal 3, @calculator.add("//;\n1;2")
+        assert_equal 3, @calculator.add("//$\n1$2")
+        assert_equal 6, @calculator.add("//*\n1*2*3")
+        assert_equal 6, @calculator.add("//,\n1,2,3")
+        assert_equal 10, @calculator.add("// \n1 2 3 4")
+    end
+
+    def test_different_delimiters_fail
+        error = assert_raises(ArgumentError) do
+            @calculator.add("//|\n1|2\n3,4,5")
+        end
+    end
 end
