@@ -10,6 +10,7 @@ class StringCalculator:
 
         ans = 0
         for num in numbers_list:
-            ans += int(num)
+            if num.strip():
+                ans += int(num)
 
         return ans
