@@ -9,4 +9,16 @@ class TestCases:
 
     def test_empty_string(self):
         assert self.calculator.add("") == 0
+
+    def test_single_number_input(self):
+        assert self.calculator.add("1") == 1
+        assert self.calculator.add("99") == 99
+
+    def test_input_with_two_numbers(self):
+        assert self.calculator.add("1,2") == 3
+        assert self.calculator.add("99, ,100") == 199
+
+    def test_multiple_numbers(self):
+        assert self.calculator.add("1,2,3,4,5") == 15
+        assert self.calculator.add("90, 91, 99, 100, 101") == 481
     

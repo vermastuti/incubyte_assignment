@@ -9,4 +9,19 @@ class TestStringCalculator < Minitest::Test
     def test_empty_string
         assert_equal 0, @calculator.add("")
     end
+
+    def test_single_number_input
+        assert_equal 1, @calculator.add("1")
+        assert_equal 99, @calculator.add("99")
+    end
+
+    def test_input_with_two_numbers
+        assert_equal 3, @calculator.add("1, 2")
+        assert_equal 199, @calculator.add("99, ,100")
+    end
+
+    def test_multiple_numbers
+        assert_equal 15, @calculator.add("1,2,3,4,5")
+        assert_equal 481, @calculator.add("90, 91, 99, 100, 101")
+    end
 end
