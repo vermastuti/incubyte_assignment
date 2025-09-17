@@ -3,4 +3,5 @@ class StringCalculator:
         pass
 
     def add(self, numbers: str) -> int:
-        pass
+        if not numbers:
+            return 0
