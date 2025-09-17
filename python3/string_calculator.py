@@ -20,8 +20,16 @@ class StringCalculator:
             return int(numbers_list[0])
 
         ans = 0
+        neg = []
         for num in numbers_list:
             if num.strip():
-                ans += int(num)
+                if int(num) < 0:
+                    neg.append(num)
+                    continue
+                else:
+                    ans += int(num)
+
+        if neg:
+            raise ValueError(f'negative numbers not allowed {",".join(neg)}')
 
         return ans

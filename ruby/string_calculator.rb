@@ -18,8 +18,21 @@ class StringCalculator
         return numbers_list[0].to_i if numbers_list.length == 1
 
         ans = 0
+        negatives = []
+
         numbers_list.each do |num|
-            ans += num.to_i
+            if !num.strip.empty?
+                int_num = num.to_i
+                if int_num < 0
+                    negatives << num
+                else
+                    ans += int_num
+                end
+            end
+        end
+
+        unless negatives.empty?
+            raise ArgumentError, "negative numbers not allowed #{negatives.join(',')}"
         end
 
         return ans
