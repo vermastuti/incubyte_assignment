@@ -8,7 +8,13 @@ class StringCalculator:
         if not numbers:
             return 0
         
-        numbers_list = re.split(r"[\n,]", numbers)
+        if numbers[:2] == "//":
+            delimiter = numbers[2]
+            numbers = numbers[4:]
+        else:
+            delimiter = ','
+        
+        numbers_list = re.split(f"[\n{delimiter}]", numbers)
 
         if len(numbers_list) == 1:
             return int(numbers_list[0])
