@@ -46,3 +46,10 @@ class TestCases:
         with pytest.raises(ValueError, match="negative numbers not allowed -1,-2,-9"):
             self.calculator.add("1,9,-1,4,5,-2,-9")
     
+    def test_newline_delimiter_with_negative_numbers(self):
+        with pytest.raises(ValueError, match="negative numbers not allowed -1,-2,-3"):
+            self.calculator.add("1\n2,3\n-1,-2\n-3")
+
+    def test_different_delimiters_with_negative_numbers(self):
+        with pytest.raises(ValueError, match="negative numbers not allowed -1,-2,-3"):
+            self.calculator.add("//;\n1;2;-1;-2;-3;6;5;9")

@@ -1,12 +1,11 @@
 class StringCalculator
-    def add(numbers)
-        return 0 if numbers.empty?
 
+    def get_numbers(numbers)
         if numbers.start_with?("//")
             delimiter = numbers[2]
             numbers = numbers[4..-1]
 
-            if delimiter != ',' and numbers.include?(',')
+            if delimiter != ',' && numbers.include?(',')
                 raise ArgumentError, "mixed delimiters not allowed"
             end
         else
@@ -14,9 +13,10 @@ class StringCalculator
         end
 
         numbers_list = numbers.split(/[\n#{Regexp.escape(delimiter)}]/)
-
-        return numbers_list[0].to_i if numbers_list.length == 1
-
+        return numbers_list
+    end
+    
+    def process_addition(numbers_list)
         ans = 0
         negatives = []
 
@@ -30,6 +30,15 @@ class StringCalculator
                 end
             end
         end
+
+        return ans, negatives
+    end
+
+    def add(numbers)
+        return 0 if numbers.empty?
+
+        numbers_list = get_numbers(numbers)
+        ans, negatives = process_addition(numbers_list)
 
         unless negatives.empty?
             raise ArgumentError, "negative numbers not allowed #{negatives.join(',')}"

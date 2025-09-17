@@ -1,24 +1,22 @@
 import re
+from typing import List
 
 class StringCalculator:
     def __init__(self):
         pass
 
-    def add(self, numbers: str) -> int:
-        if not numbers:
-            return 0
-        
+    def get_numbers(self, numbers: str) -> str:
         if numbers[:2] == "//":
             delimiter = numbers[2]
             numbers = numbers[4:]
         else:
             delimiter = ','
-        
+
         numbers_list = re.split(f"[\n{delimiter}]", numbers)
-
-        if len(numbers_list) == 1:
-            return int(numbers_list[0])
-
+        
+        return numbers_list
+    
+    def process_addition(self, numbers_list: str):
         ans = 0
         neg = []
         for num in numbers_list:
@@ -28,6 +26,15 @@ class StringCalculator:
                     continue
                 else:
                     ans += int(num)
+
+        return ans, neg
+    
+    def add(self, numbers: str) -> int:
+        if not numbers:
+            return 0
+        
+        numbers_list = self.get_numbers(numbers)
+        ans, neg = self.process_addition(numbers_list)
 
         if neg:
             raise ValueError(f'negative numbers not allowed {",".join(neg)}')

@@ -58,4 +58,18 @@ class TestStringCalculator < Minitest::Test
         end
         assert_match(/negative numbers not allowed -1,-2,-9/, error.message)
     end
+
+    def test_newline_delimiter_with_negative_numbers
+        error = assert_raises(ArgumentError) do
+            @calculator.add("1\n2,3\n-1,-2\n-3")
+        end
+        assert_match(/negative numbers not allowed -1,-2,-3/, error.message)
+    end
+
+    def test_different_delimiters_with_negative_numbers
+        error = assert_raises(ArgumentError) do
+            @calculator.add("//;\n1;2;-1;-2;-3;6;5;9")
+        end
+        assert_match(/negative numbers not allowed -1,-2,-3/, error.message)
+    end
 end
