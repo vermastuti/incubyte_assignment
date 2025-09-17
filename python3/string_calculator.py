@@ -10,6 +10,9 @@ class StringCalculator:
         
         numbers_list = re.split(r"[\n,]", numbers)
 
+        if len(numbers_list) == 1:
+            return int(numbers_list[0])
+
         ans = 0
         for num in numbers_list:
             if num.strip():
